@@ -5,7 +5,7 @@ description: Inline bold/italic disclosure labels that expand a separate styled 
 author     : Leonard Heyman
 email      :
 type       : syntax, helper
-lastupdate : 2026-11-18
+lastupdate : 2026-12-10
 compatible : 2026-07-14
 depends    :
 conflicts  :
@@ -53,6 +53,12 @@ The opening delimiter is ''++=='' followed by the label and ''|'' at the end of 
 Labels support ''**bold**'', ''//italic//'', and ''**//both//**''. Links and other markup are literal label text; a label cannot contain a pipe character. Links in the expanded body work normally.
 
 The heading-like introduction is ordinary bold paragraph text, not an HTML heading.
+
+===== Headings in the expanded body =====
+
+Normal DokuWiki section headings are supported inside the body. Their anchors and table-of-contents entries work normally, and fragment links open the containing fold. Inner headings do not close surrounding page sections.
+
+Native section edits exclude the fold delimiters; surrounding section edits retain the complete folded block. Wrap suppresses section-edit buttons inside its containers, and that behavior is retained.
 
 ===== Wrap containers =====
 

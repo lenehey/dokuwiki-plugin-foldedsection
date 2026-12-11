@@ -20,7 +20,7 @@ The introductory bold text and italic disclosure label appear together on one li
 - Close with `++==` on a line by itself.
 - Use `**bold**`, `//italic//`, or `**//both//**` inside the label.
 - Links and other wiki syntax in labels are displayed literally. A `|` cannot occur inside a label.
-- Body content supports paragraphs, formatting, links, lists, tables, code blocks, and compatible syntax plugins.
+- Body content supports section headings, paragraphs, formatting, links, lists, tables, code blocks, and compatible syntax plugins.
 - Sections are initially collapsed when JavaScript is available.
 
 An opening label can also occupy its own paragraph:
@@ -43,6 +43,26 @@ The expanded comparison goes here.
 ++==
 </div>
 ```
+
+## Headings inside the expanded body
+
+Use normal DokuWiki section headings inside a folded section:
+
+```text
+++== **More details** |
+===== Background =====
+Background text.
+
+==== Supporting detail ====
+More text.
+++==
+```
+
+Headings retain their normal levels, anchors, and table-of-contents entries (subject to your wiki's TOC settings). Following a TOC or fragment link opens the containing folded section. Inner headings stay inside the folded body even when a heading has a higher level than the surrounding page heading.
+
+Native section-edit buttons follow `maxseclevel`. An inner edit excludes the fold's opening and closing delimiters; editing the surrounding page section includes the complete folded block. Wrap intentionally suppresses section-edit buttons within its own containers; this plugin respects that behavior when a fold is inside `<div>` or `<WRAP>`.
+
+The disclosure label remains an inline label, not a section heading. Nested folded sections remain unsupported.
 
 ## Install
 
@@ -88,11 +108,12 @@ This is an initial implementation. Test on a staging wiki before production use.
 Run the parser integration checks against a DokuWiki installation containing the plugin:
 
 ```sh
-php tests/integration.php /path/to/dokuwiki
+php tests/integration.php /path/to/dokuwiki /tmp/headings.json
+node tests/fragments.cjs /tmp/headings.json
 node --check script.js
 ```
 
-The integration checks exercise DokuWiki's actual parser/renderers: paragraph placement, body blocks, label formatting and escaping, multiple sections, unique IDs, protected code, malformed input, and coexistence with the original folded plugin when installed. With Wrap installed, they also check the indented comparison fixture and multiple sections inside `<div>` and `<WRAP>` blocks. GitHub Actions installs both plugins for these checks.
+The integration checks exercise DokuWiki's actual parser/renderers: paragraph placement, body blocks, label formatting and escaping, multiple sections, unique IDs, protected code, malformed input, and coexistence with the original folded plugin when installed. With Wrap installed, they also check the indented comparison fixture and multiple sections inside `<div>` and `<WRAP>` blocks. Heading regressions verify balanced section nesting, TOC anchors, duplicate titles, native edit buttons, and source-edit round trips. Fragment navigation tests run the real JavaScript against heading IDs exported by the parser. GitHub Actions installs folded, Wrap, and Extab4 for these checks.
 
 The CI workflow first builds a distribution ZIP, uses DokuWiki's native Extension Manager installer to install and update it, and then runs the parser checks against that installed package. Development/publication files are excluded by `.gitattributes`.
 

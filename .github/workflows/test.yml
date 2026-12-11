@@ -7,11 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install test wiki, original folded, and Wrap plugins
+      - name: Install test wiki and compatibility plugins
         run: |
           git clone --depth 1 --branch stable https://github.com/dokuwiki/dokuwiki.git "$RUNNER_TEMP/dokuwiki"
           git clone --depth 1 https://github.com/dokufreaks/plugin-folded.git "$RUNNER_TEMP/dokuwiki/lib/plugins/folded"
           git clone --depth 1 https://github.com/selfthinker/dokuwiki_plugin_wrap.git "$RUNNER_TEMP/dokuwiki/lib/plugins/wrap"
+          git clone --depth 1 https://github.com/lenehey/dw-plugin-extab4.git "$RUNNER_TEMP/dokuwiki/lib/plugins/extab4"
       - name: Check PHP and JavaScript syntax
         run: |
           find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
@@ -21,7 +22,9 @@ jobs:
       - name: Test native Extension Manager install and update
         run: php tests/install.php "$RUNNER_TEMP/dokuwiki" "$RUNNER_TEMP/foldedsection.zip"
       - name: Run DokuWiki parser integration checks on the installed package
-        run: php tests/integration.php "$RUNNER_TEMP/dokuwiki"
+        run: php tests/integration.php "$RUNNER_TEMP/dokuwiki" "$RUNNER_TEMP/headings.json"
+      - name: Test TOC fragment navigation with rendered heading anchors
+        run: node tests/fragments.cjs "$RUNNER_TEMP/headings.json"
       - name: Save installable archive
         uses: actions/upload-artifact@v4
         with:

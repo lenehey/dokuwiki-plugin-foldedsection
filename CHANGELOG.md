@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-10
+
+- Support native DokuWiki headings inside folded bodies, with local section boundaries that preserve surrounding page sections.
+- Preserve heading anchors, table-of-contents entries, and fragment navigation into collapsed content.
+- Bound inner section edits before the closing fold delimiter and preserve complete folded blocks in surrounding section edits; respect Wrap's existing edit-button suppression.
+- Preserve the newline after the opener so a heading or Extab4 table can start immediately on the next line.
+- Add parser, source-edit round-trip, TOC fragment, and Wrap/Extab4 compatibility regressions to CI.
+
 ## 0.1.2 — 2026-11-18
 
 - Prepare public Extension Manager URL/upload installation and a DokuWiki plugin-directory page.

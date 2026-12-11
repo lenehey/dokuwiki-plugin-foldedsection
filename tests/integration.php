@@ -109,5 +109,6 @@ if (is_dir(DOKU_PLUGIN . 'wrap')) {
     fsCheck(!str_contains($html, 'foldedsection-toggle'), 'Inline wrappers must not accept a block section');
 }
 
-echo "Passed $checks integration checks.\n";
+require __DIR__ . '/headings.php';
 
+echo "Passed $checks integration checks.\n";
